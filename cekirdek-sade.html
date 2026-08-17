@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ÇEKİRDEK — Güç Antrenmanı Stüdyosu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16181B;
+    --bone:#F3F1EC;
+    --stone:#8B8D8A;
+    --stone-line: rgba(22,24,27,0.14);
+    --plate: #E8501E;
+    --plate-dim: #C7431A;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bone);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-weight:400;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Archivo',sans-serif;
+    font-weight:900;
+    text-transform:uppercase;
+    letter-spacing:-0.01em;
+    line-height:0.98;
+  }
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  ::selection{background:var(--plate);color:var(--bone);}
+  :focus-visible{outline:2px solid var(--plate);outline-offset:3px;}
+
+  /* NAV */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(243,241,236,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--stone-line);
+  }
+  nav.wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:78px;
+  }
+  .logo{
+    font-family:'Archivo',sans-serif;font-weight:900;font-size:22px;
+    letter-spacing:-0.02em;text-transform:uppercase;
+  }
+  .logo span{color:var(--plate);}
+  .nav-links{display:flex;gap:36px;font-size:14px;font-weight:500;}
+  .nav-links a{position:relative;padding:4px 0;}
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:0;width:0;height:1px;
+    background:var(--ink);transition:width .25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    border:1px solid var(--ink);padding:10px 20px;font-size:13px;font-weight:600;
+    text-transform:uppercase;letter-spacing:.04em;transition:background .2s,color .2s;
+  }
+  .nav-cta:hover{background:var(--ink);color:var(--bone);}
+  .menu-btn{display:none;background:none;border:0;cursor:pointer;}
+
+  /* HERO */
+  .hero{
+    padding:120px 0 90px;
+    border-bottom:1px solid var(--stone-line);
+  }
+  .hero .wrap{
+    display:grid;grid-template-columns:1.3fr 0.7fr;gap:60px;align-items:end;
+  }
+  .eyebrow{
+    font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--plate);margin-bottom:22px;display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--plate);}
+  .hero h1{font-size:clamp(46px,7vw,92px);margin-bottom:26px;}
+  .hero-lede{
+    max-width:520px;font-size:18px;color:#454742;margin-bottom:34px;
+  }
+  .btn-row{display:flex;gap:16px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--ink);color:var(--bone);padding:16px 30px;
+    font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;
+    transition:background .2s;
+  }
+  .btn-primary:hover{background:var(--plate);}
+  .btn-secondary{
+    padding:16px 30px;font-size:14px;font-weight:600;text-transform:uppercase;
+    letter-spacing:.04em;border-bottom:1px solid var(--ink);
+  }
+  .hero-fact{
+    border-left:1px solid var(--stone-line);padding-left:32px;
+  }
+  .hero-fact .num{
+    font-family:'Archivo',sans-serif;font-weight:900;font-size:56px;color:var(--ink);
+  }
+  .hero-fact .cap{font-size:13px;color:var(--stone);margin-top:6px;max-width:220px;}
+
+  /* SECTION GENERIC */
+  section{padding:90px 0;border-bottom:1px solid var(--stone-line);}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:52px;gap:24px;flex-wrap:wrap;
+  }
+  .section-head h2{font-size:clamp(30px,4vw,44px);}
+  .section-head p{max-width:360px;color:var(--stone);font-size:15px;}
+  .tag-index{
+    font-size:13px;color:var(--stone);font-weight:600;letter-spacing:.08em;
+  }
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:70px;}
+  .about-grid p{font-size:16px;color:#3d3f3a;margin-bottom:18px;max-width:480px;}
+  .about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--stone-line);border:1px solid var(--stone-line);}
+  .stat-box{background:var(--bone);padding:28px;}
+  .stat-box .num{font-family:'Archivo',sans-serif;font-weight:900;font-size:40px;}
+  .stat-box .lbl{font-size:13px;color:var(--stone);margin-top:6px;}
+
+  /* PROGRAMS */
+  .programs{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--stone-line);border:1px solid var(--stone-line);}
+  .program-card{background:var(--bone);padding:34px 26px;transition:background .25s;}
+  .program-card:hover{background:#EAE6DC;}
+  .program-card h3{font-size:20px;margin-bottom:14px;}
+  .program-card p{font-size:14px;color:var(--stone);margin-bottom:22px;min-height:64px;}
+  .program-card .len{
+    font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--plate);
+  }
+
+  /* SCHEDULE (gerçek sıralı içerik: haftanın günleri) */
+  .schedule{width:100%;border-collapse:collapse;}
+  .schedule th{
+    text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.08em;
+    color:var(--stone);font-weight:600;padding:0 0 14px;border-bottom:1px solid var(--stone-line);
+  }
+  .schedule td{
+    padding:18px 0;border-bottom:1px solid var(--stone-line);font-size:15px;
+  }
+  .schedule td.day{font-family:'Archivo',sans-serif;font-weight:900;font-size:16px;text-transform:uppercase;}
+  .schedule td.muted{color:var(--stone);}
+
+  /* PRICING */
+  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .price-card{
+    border:1px solid var(--stone-line);padding:40px 32px;display:flex;flex-direction:column;
+    transition:border-color .2s,transform .2s;
+  }
+  .price-card:hover{border-color:var(--ink);transform:translateY(-4px);}
+  .price-card.featured{background:var(--ink);color:var(--bone);border-color:var(--ink);}
+  .price-card.featured .plan-lbl{color:var(--plate);}
+  .price-card.featured .price-note{color:#B8B9B4;}
+  .plan-lbl{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--stone);margin-bottom:18px;}
+  .price{font-family:'Archivo',sans-serif;font-weight:900;font-size:44px;margin-bottom:4px;}
+  .price-note{font-size:13px;color:var(--stone);margin-bottom:28px;}
+  .price-card ul{list-style:none;margin-bottom:32px;flex-grow:1;}
+  .price-card li{
+    font-size:14px;padding:10px 0;border-top:1px solid var(--stone-line);
+  }
+  .price-card.featured li{border-top-color:rgba(243,241,236,0.15);}
+  .price-card a{
+    text-align:center;padding:14px;font-size:13px;font-weight:600;text-transform:uppercase;
+    letter-spacing:.04em;border:1px solid var(--ink);transition:background .2s,color .2s;
+  }
+  .price-card a:hover{background:var(--ink);color:var(--bone);}
+  .price-card.featured a{border-color:var(--bone);}
+  .price-card.featured a:hover{background:var(--bone);color:var(--ink);}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;}
+  .contact-info dl{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;font-size:15px;margin-top:28px;}
+  .contact-info dt{color:var(--stone);}
+  .contact-info dd{font-weight:500;}
+  form{display:flex;flex-direction:column;gap:16px;}
+  .field{display:flex;flex-direction:column;gap:8px;}
+  .field label{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--stone);}
+  .field input,.field textarea{
+    background:transparent;border:0;border-bottom:1px solid var(--stone-line);
+    padding:10px 0;font-family:'Inter',sans-serif;font-size:15px;color:var(--ink);
+  }
+  .field input:focus,.field textarea:focus{border-color:var(--ink);outline:none;}
+  form button{
+    margin-top:10px;align-self:flex-start;background:var(--ink);color:var(--bone);
+    padding:16px 34px;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;
+    border:0;cursor:pointer;transition:background .2s;
+  }
+  form button:hover{background:var(--plate);}
+
+  footer{padding:40px 0;}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  footer .fine{font-size:13px;color:var(--stone);}
+
+  @media(max-width:860px){
+    .nav-links{display:none;}
+    .hero .wrap{grid-template-columns:1fr;}
+    .hero-fact{border-left:0;border-top:1px solid var(--stone-line);padding-left:0;padding-top:24px;}
+    .about-grid,.contact-grid{grid-template-columns:1fr;gap:40px;}
+    .programs{grid-template-columns:repeat(2,1fr);}
+    .pricing{grid-template-columns:1fr;}
+    .schedule{font-size:14px;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#" class="logo">ÇEKİRDEK<span>.</span></a>
+    <div class="nav-links">
+      <a href="#hakkinda">Hakkında</a>
+      <a href="#programlar">Programlar</a>
+      <a href="#takvim">Takvim</a>
+      <a href="#fiyat">Fiyatlandırma</a>
+      <a href="#iletisim">İletişim</a>
+    </div>
+    <a href="#iletisim" class="nav-cta">Deneme Dersi</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Güç Antrenmanı Stüdyosu</div>
+      <h1>Gücün<br>temelini at.</h1>
+      <p class="hero-lede">Çekirdek, küçük gruplarla çalışan bir kuvvet ve kondisyon stüdyosudur. Karmaşık ekipman yok, moda program yok — doğru teknik, ölçülebilir ilerleme ve deneyimli koçluk var.</p>
+      <div class="btn-row">
+        <a href="#iletisim" class="btn-primary">Ücretsiz Deneme Dersi</a>
+        <a href="#programlar" class="btn-secondary">Programları Gör</a>
+      </div>
+    </div>
+    <div class="hero-fact">
+      <div class="num">9</div>
+      <div class="cap">Yıldır aynı adreste, aynı prensiple çalışıyoruz.</div>
+    </div>
+  </div>
+</section>
+
+<section id="hakkinda">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Neden<br>Çekirdek</h2>
+      <p class="tag-index">01 — Yaklaşımımız</p>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>Her üye, ilk gün bir hareket değerlendirmesinden geçer. Programın buradan şekillenir — herkese aynı ders değil, herkese kendi seviyesine uygun ilerleme.</p>
+        <p>Gruplar en fazla 8 kişiliktir. Bu sayı, koçun her tekrarı görebilmesi için üst sınırdır; daha fazlası değildir.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-box"><div class="num">8</div><div class="lbl">Maksimum grup büyüklüğü</div></div>
+        <div class="stat-box"><div class="num">4</div><div class="lbl">Tam zamanlı koç</div></div>
+        <div class="stat-box"><div class="num">240+</div><div class="lbl">Aktif üye</div></div>
+        <div class="stat-box"><div class="num">6:00</div><div class="lbl">İlk ders saati</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="programlar">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Programlar</h2>
+      <p class="tag-index">02 — Ne çalışıyoruz</p>
+    </div>
+    <div class="programs">
+      <div class="program-card">
+        <h3>Kuvvet</h3>
+        <p>Squat, deadlift, bench press ve press etrafında kurulu temel bir güçlenme programı.</p>
+        <div class="len">50 DK — GRUP</div>
+      </div>
+      <div class="program-card">
+        <h3>Kondisyon</h3>
+        <p>Kısa, yoğun devrelerle kalp-damar dayanıklılığı ve iş kapasitesi geliştirme.</p>
+        <div class="len">40 DK — GRUP</div>
+      </div>
+      <div class="program-card">
+        <h3>Mobilite</h3>
+        <p>Eklem sağlığı ve hareket genişliğine odaklanan düşük tempolu telafi dersi.</p>
+        <div class="len">35 DK — GRUP</div>
+      </div>
+      <div class="program-card">
+        <h3>Özel Koçluk</h3>
+        <p>Birebir program tasarımı, teknik düzeltme ve performans hedefi takibi.</p>
+        <div class="len">60 DK — BİREBİR</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="takvim">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Haftalık<br>Takvim</h2>
+      <p class="tag-index">03 — Ders saatleri</p>
+    </div>
+    <table class="schedule">
+      <thead>
+        <tr><th>Gün</th><th>Sabah</th><th>Öğle</th><th>Akşam</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="day">Pazartesi</td><td>06:00 Kuvvet</td><td class="muted">—</td><td>18:30 Kondisyon</td></tr>
+        <tr><td class="day">Salı</td><td>06:00 Kondisyon</td><td>12:15 Mobilite</td><td>18:30 Kuvvet</td></tr>
+        <tr><td class="day">Çarşamba</td><td>06:00 Kuvvet</td><td class="muted">—</td><td>18:30 Kondisyon</td></tr>
+        <tr><td class="day">Perşembe</td><td>06:00 Kondisyon</td><td>12:15 Mobilite</td><td>18:30 Kuvvet</td></tr>
+        <tr><td class="day">Cuma</td><td>06:00 Kuvvet</td><td class="muted">—</td><td>17:00 Kondisyon</td></tr>
+        <tr><td class="day">Cumartesi</td><td>09:00 Açık Antrenman</td><td class="muted">—</td><td class="muted">—</td></tr>
+        <tr><td class="day">Pazar</td><td class="muted">Kapalı</td><td class="muted">—</td><td class="muted">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="fiyat">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Fiyatlandırma</h2>
+      <p class="tag-index">04 — Üyelik seçenekleri</p>
+    </div>
+    <div class="pricing">
+      <div class="price-card">
+        <div class="plan-lbl">Başlangıç</div>
+        <div class="price">₺1.450</div>
+        <div class="price-note">aylık, haftada 2 ders</div>
+        <ul>
+          <li>Haftada 2 grup dersi</li>
+          <li>Hareket değerlendirmesi</li>
+          <li>Uygulama üzerinden takip</li>
+        </ul>
+        <a href="#iletisim">Başla</a>
+      </div>
+      <div class="price-card featured">
+        <div class="plan-lbl">Standart</div>
+        <div class="price">₺2.100</div>
+        <div class="price-note">aylık, sınırsız grup dersi</div>
+        <ul>
+          <li>Sınırsız grup dersi</li>
+          <li>Aylık ilerleme görüşmesi</li>
+          <li>Program güncellemesi</li>
+          <li>Mobilite dersine erişim</li>
+        </ul>
+        <a href="#iletisim">Başla</a>
+      </div>
+      <div class="price-card">
+        <div class="plan-lbl">Tam Kapsamlı</div>
+        <div class="price">₺3.600</div>
+        <div class="price-note">aylık, +2 birebir seans</div>
+        <ul>
+          <li>Sınırsız grup dersi</li>
+          <li>Ayda 2 birebir koçluk</li>
+          <li>Beslenme yönlendirmesi</li>
+          <li>Öncelikli rezervasyon</li>
+        </ul>
+        <a href="#iletisim">Başla</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="iletisim" style="border-bottom:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>İletişim</h2>
+      <p class="tag-index">05 — Bize ulaşın</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p style="color:#3d3f3a;max-width:400px;">Deneme dersi için formu doldurun, 24 saat içinde size dönüş yapalım. Ekipman ve kıyafet gerekmez — ilk ders için hazırlanmış setimiz mevcuttur.</p>
+        <dl>
+          <dt>Adres</dt><dd>Barbaros Cad. No: 42, Ataşehir / İstanbul</dd>
+          <dt>Telefon</dt><dd>0212 555 04 04</dd>
+          <dt>E-posta</dt><dd>merhaba@cekirdek.studio</dd>
+          <dt>Saatler</dt><dd>Pzt–Cum 06:00–21:00, Cmt 09:00–13:00</dd>
+        </dl>
+      </div>
+      <form onsubmit="event.preventDefault(); this.reset(); alert('Talebiniz alındı, teşekkürler.');">
+        <div class="field">
+          <label for="ad">Ad Soyad</label>
+          <input id="ad" type="text" required>
+        </div>
+        <div class="field">
+          <label for="tel">Telefon</label>
+          <input id="tel" type="tel" required>
+        </div>
+        <div class="field">
+          <label for="msj">Mesaj (opsiyonel)</label>
+          <textarea id="msj" rows="3"></textarea>
+        </div>
+        <button type="submit">Talep Gönder</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo" style="font-size:16px;">ÇEKİRDEK<span>.</span></div>
+    <div class="fine">© 2026 Çekirdek Güç Stüdyosu. Tüm hakları saklıdır.</div>
+  </div>
+</footer>
+
+</body>
+</html>
